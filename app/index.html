@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KneeLab Tri-Sense</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>KneeLab Tri-Sense</h1>
+  <label>Data source
+    <select id="source">
+      <option value="sim">Simulator</option>
+      <option value="phone">Phone</option>
+      <option value="esp">ESP32</option>
+    </select>
+  </label>
+</header>
+<p id="note" class="note">Simulator is running with a fake leg-raise. Phone and ESP32 are added in the next steps.</p>
+<main>
+  <section class="video" aria-label="Camera">
+    <div id="videoBox">Camera will appear here</div>
+  </section>
+  <section class="chart" aria-label="Knee angle chart">
+    <h2>Knee angle (degrees)</h2>
+    <canvas id="chart" width="640" height="300"></canvas>
+    <p class="legend"><span class="dot imu"></span>IMU angle <span class="dot cam"></span>Camera angle</p>
+  </section>
+</main>
+<section class="stats">
+  <div><span id="sAngle">0°</span>Current angle</div>
+  <div><span id="sRom">0°</span>Range of motion</div>
+  <div><span id="sReps">0</span>Rep count</div>
+  <div><span id="sForm">Ready</span>Form status</div>
+</section>
+<div class="buttons">
+  <button id="bStart">Start</button>
+  <button id="bStop">Stop</button>
+  <button id="bReset">Reset</button>
+  <button id="bReport">View report</button>
+</div>
+<section id="report" hidden>
+  <h2>Session report</h2>
+  <p id="reportText"></p>
+</section>
+<script src="app.js"></script>
+</body>
+</html>
